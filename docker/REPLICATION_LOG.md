@@ -6,21 +6,21 @@ url: https://github.com/ethz-asl/StructuralInspectionPlanner
 commit: 7f4d851
 paper: Structural inspection path planning via iterative viewpoint resampling with application to aerial robotics
 languages: C, C++ (LKH, qpOASES, ROS nodes); MATLAB only for plotting
-ros: ROS 1 Melodic (upstream: Indigo)
+ros: "ROS 1 Melodic (upstream: Indigo)"
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.bash
 base_image: ros:melodic-ros-base-bionic
-gpu_required: no
+gpu_required: "no"
 data: bundled (STL meshes of Hoa Hakanaia, solar power plant, Big Ben)
 demo: private roscore + koptplanner service + request node for the paper's Hoa Hakanaia scenario (optionally solarPlant, bigBen); checks path, cost and cost reduction over 20 resampling iterations
 run_command: docker build --progress=plain -t osrr/ethz-asl__structuralinspectionplanner:demo . && docker run --rm --name osrr_sip osrr/ethz-asl__structuralinspectionplanner:demo [all]
 result: success
-result_detail: Hoa Hakanaia 225 facets: 452-waypoint path, tour cost 1808.12 -> 1126.88 (-37.7%) in 6.2 s; solarPlant 278 facets cost 1952 -> 1302; bigBen 526 facets cost 2060 -> 809; PASS
+result_detail: "Hoa Hakanaia 225 facets: 452-waypoint path, tour cost 1808.12 -> 1126.88 (-37.7%) in 6.2 s; solarPlant 278 facets cost 1952 -> 1302; bigBen 526 facets cost 2060 -> 809; PASS"
 fixes: added missing ros-melodic-octomap/octomap-msgs (headers included by planner); build without -DNDEBUG because malloc is done inside assert() (request nodes segfaulted); ROS_MASTER_URI exported before sourcing setup.bash
 image_size: 1.32 GB
 build_minutes: 2
 work_minutes: 25
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
