@@ -68,7 +68,8 @@ With `all` (1 min total):
 ## How to reproduce
 
 ```sh
-cd /data/ecervera/OSRR/ICRA/2015/repos/ethz-asl__StructuralInspectionPlanner
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/ethz-asl__StructuralInspectionPlanner.git
+cd ethz-asl__StructuralInspectionPlanner
 docker build --progress=plain -t osrr/ethz-asl__structuralinspectionplanner:demo .
 docker run --rm --name osrr_sip osrr/ethz-asl__structuralinspectionplanner:demo            # Hoa Hakanaia
 docker run --rm --name osrr_sip -v $PWD/out:/out osrr/ethz-asl__structuralinspectionplanner:demo all   # all 3, .m files to ./out
