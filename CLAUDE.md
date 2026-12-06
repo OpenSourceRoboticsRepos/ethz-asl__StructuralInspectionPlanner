@@ -43,3 +43,10 @@ docker build --progress=plain -t osrr/ethz-asl__structuralinspectionplanner:demo
 docker run --rm --name osrr_sip osrr/ethz-asl__structuralinspectionplanner:demo        # Hoa Hakanaia, ~15 s
 docker run --rm --name osrr_sip -v $PWD/out:/out osrr/ethz-asl__structuralinspectionplanner:demo all
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/ethz-asl__structuralinspectionplanner:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/ethz-asl__structuralinspectionplanner:demo osrr/ethz-asl__structuralinspectionplanner:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
